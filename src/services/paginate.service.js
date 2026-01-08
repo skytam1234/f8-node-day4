@@ -1,8 +1,9 @@
 class PaginationService {
     async apply(service) {
-        service.pagination = async (page = 1, limit = 10) => {
+        service.pagination = async (page = 1, limit = 20) => {
+            if (limit > 500) limit = 500;
             const offset = (page - 1) * limit;
-            const rows = await service.model.getAll(offset, limit);
+            const rows = await service.model.findAll(offset, limit);
             const count = await service.model.count();
             const pagination = {
                 current_page: page,
